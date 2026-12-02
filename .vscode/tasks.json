@@ -4,35 +4,37 @@
     {
       "label": "MARS: Mở file trong MARS + Assemble (F3)",
       "type": "shell",
-      "command": "Start-Process javaw -ArgumentList '-jar','\"${workspaceFolder}\\MarsOpen.jar\"','\"${file}\"','a'",
+      "command": "Start-Process javaw -WorkingDirectory '${fileDirname}' -ArgumentList '-jar','\"${workspaceFolder}\\MarsOpen.jar\"','\"${file}\"','a'",
       "presentation": { "reveal": "never" },
       "problemMatcher": []
     },
     {
-      "label": "MARS: Mở file trong MARS (không Assemble)",
+      "label": "MARS: Mở file trong MARS (không Assemble) (Shift + F3)",
       "type": "shell",
-      "command": "Start-Process javaw -ArgumentList '-jar','\"${workspaceFolder}\\MarsOpen.jar\"','\"${file}\"'",
+      "command": "Start-Process javaw -WorkingDirectory '${fileDirname}' -ArgumentList '-jar','\"${workspaceFolder}\\MarsOpen.jar\"','\"${file}\"'",
       "presentation": { "reveal": "never" },
       "problemMatcher": []
     },
     {
-      "label": "MARS: Assemble",
+      "label": "VS Code: Assemble",
       "type": "shell",
       "command": "java",
       "args": ["-jar", "${workspaceFolder}/Mars4_5.jar", "nc", "a", "${file}"],
+      "options": { "cwd": "${fileDirname}" },
       "problemMatcher": []
     },
     {
-      "label": "MARS: Run",
+      "label": "VS Code: Run (Ctrl + Shift + B | F5)",
       "type": "shell",
       "command": "java",
       "args": ["-jar", "${workspaceFolder}/Mars4_5.jar", "nc", "sm", "${file}"],
+      "options": { "cwd": "${fileDirname}" },
       "group": { "kind": "build", "isDefault": true },
       "presentation": { "focus": true },
       "problemMatcher": []
     },
     {
-      "label": "MARS: Mở giao diện",
+      "label": "MARS: Mở giao diện MARS trống (không mở file sẵn)",
       "type": "shell",
       "command": "Start-Process javaw -ArgumentList '-jar','\"${workspaceFolder}\\Mars4_5.jar\"'",
       "problemMatcher": []
